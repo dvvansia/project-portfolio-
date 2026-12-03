@@ -55,14 +55,13 @@ Repository:
 - [Bearing Defect Detection](https://github.com/dvvansia/nbc-bearings-project) — published at GINOTECH 2025 (IEEE)
 - [Pothole Detection with YOLO](https://github.com/dvvansia/Pothole-Detection-usinh-YOLO)
 
-## Site features
+## Site design
 
-- Animated starfield with parallax and shooting stars
-- Mission console: orbiting satellite over a Bremen ground station, live mission-elapsed clock and MSc progress bar
-- Spacecraft-bus map linking projects to EPS, payload and comms subsystems
-- Filterable project grid with honest maturity labels
-- Experience and education timeline, skills, publication and awards
-- Respects `prefers-reduced-motion`; no build step or dependencies
+- Light, print-like layout set in one typeface (Archivo), with its width axis used for the name and headings
+- The opening figure is a live ground track of a 550 km sun-synchronous orbit, computed in the browser
+  (two-body motion with J2 nodal precession), showing the current sub-satellite point and the next pass near Bremen
+- Coastlines from [Natural Earth](https://www.naturalearthdata.com/) (public domain)
+- No build step, no frameworks; respects `prefers-reduced-motion`
 
 ## Project maturity policy
 
@@ -86,7 +85,8 @@ project-portfolio-/
 ├── index.html          # page content
 ├── README.md
 └── assets/
-    ├── css/style.css   # mission-control theme
-    ├── js/main.js      # starfield, mission clock, filters, animations
+    ├── css/style.css   # layout and type
+    ├── js/main.js      # orbit propagation for the ground-track figure
+    ├── img/land.svg    # coastline outline for the map
     └── docs/
         └── Dhruvrajsinh_Vansia_CV.pdf

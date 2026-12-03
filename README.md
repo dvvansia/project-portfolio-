@@ -17,6 +17,14 @@ The portfolio presents spacecraft-oriented projects across:
 
 ## Featured projects
 
+### Wireless Sensor Node for Space Applications — ISRO PRL
+
+ATmega128-based multi-sensor node (TSL2561, BMP280, AHT20, RTD) with calibration, Zigbee telemetry and a Python ground-station GUI, developed during a project internship at ISRO's Physical Research Laboratory.
+
+Repository:
+
+[PRL Wireless Sensor Network](https://github.com/dvvansia/prl-wsn-project)
+
 ### CubeSat OBC Power Distribution Unit
 
 A design-stage CubeSat-oriented power-distribution system with regulated rails, circuit-protection concepts, current sensing and telemetry interfaces.
@@ -38,9 +46,17 @@ Repository:
 - [RF Link Budget Calculator](https://github.com/dvvansia/RF_Link_Budget_Calculator)
 - [DC–DC Buck Converter Simulation](https://github.com/dvvansia/buck_convertor_LTSpice)
 - [ADC Sensor Interface Simulation](https://github.com/dvvansia/adc_sensor_interface_proteus)
-- [PRL Wireless Sensor Network](https://github.com/dvvansia/prl-wsn-project)
-- [NBC Bearing Defect Detection](https://github.com/dvvansia/nbc-bearings-project)
+- [Bearing Defect Detection](https://github.com/dvvansia/nbc-bearings-project) — published at GINOTECH 2025 (IEEE)
 - [Pothole Detection with YOLO](https://github.com/dvvansia/Pothole-Detection-usinh-YOLO)
+
+## Site features
+
+- Animated starfield with parallax and shooting stars
+- Mission console: orbiting satellite over a Bremen ground station, live mission-elapsed clock and MSc progress bar
+- Spacecraft-bus map linking projects to EPS, payload and comms subsystems
+- Filterable project grid with honest maturity labels
+- Experience and education timeline, skills, publication and awards
+- Respects `prefers-reduced-motion`; no build step or dependencies
 
 ## Project maturity policy
 
@@ -61,8 +77,10 @@ Simulation and design-stage work is not represented as fabricated, environmental
 
 ```text
 project-portfolio-/
-├── index.html
+├── index.html          # page content
 ├── README.md
 └── assets/
+    ├── css/style.css   # mission-control theme
+    ├── js/main.js      # starfield, mission clock, filters, animations
     └── docs/
         └── Dhruvrajsinh_Vansia_CV.pdf

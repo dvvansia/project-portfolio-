@@ -11,6 +11,12 @@ The portfolio presents spacecraft-oriented projects across:
 - RF communication analysis
 - Computer vision and machine learning
 
+## Links
+
+- LinkedIn: [linkedin.com/in/dhruvrajsinh-vansia1805](https://www.linkedin.com/in/dhruvrajsinh-vansia1805/)
+- GitHub: [github.com/dvvansia](https://github.com/dvvansia)
+- CV (PDF): [Google Drive](https://drive.google.com/file/d/1xiaDCIqPQ3-6p67Y7pTAmMgNpGPoid_y/view?usp=drive_link)
+
 ## Live website
 
 [https://dvvansia.github.io/project-portfolio-/](https://dvvansia.github.io/project-portfolio-/)

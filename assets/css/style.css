@@ -517,8 +517,9 @@ h1, h2, h3, h4 { font-family: var(--font-head); text-wrap: balance; }
 
 footer { padding: 30px 0 44px; }
 .footer-content { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.74rem; }
-.back-to-top { color: var(--muted); text-decoration: none; }
-.back-to-top:hover { color: var(--cyan); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+.footer-links a { color: var(--muted); text-decoration: none; transition: color 180ms ease; }
+.footer-links a:hover { color: var(--cyan); }
 
 /* ---------- Reveal ---------- */
 

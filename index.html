@@ -50,10 +50,11 @@
             <a class="site-name" href="#top">Dhruvrajsinh Vansia</a>
             <nav aria-label="Sections">
                 <ul class="nav">
-                    <li><a href="#work">Work</a></li>
+                    <li><a href="#work">Projects</a></li>
                     <li><a href="#experience">Experience</a></li>
                     <li><a href="#skills">Skills</a></li>
-                    <li><a href="#contact">Contact</a></li>
+                    <li><a class="nav-cv" href="https://drive.google.com/file/d/1xiaDCIqPQ3-6p67Y7pTAmMgNpGPoid_y/view?usp=drive_link" target="_blank" rel="noopener noreferrer">CV</a></li>
+                    <li><a class="nav-contact" href="#contact">Contact</a></li>
                 </ul>
             </nav>
         </div>
@@ -61,140 +62,227 @@
 
     <main id="main">
 
-        <!-- Intro -->
+        <!-- Intro: who I am and the orbit figure side by side -->
         <section class="intro wrap" id="top">
-            <h1>Dhruvrajsinh Vansia</h1>
+            <div class="intro-text">
+                <h1>Dhruvrajsinh Vansia</h1>
+                <p class="role">Space systems and embedded electronics</p>
 
-            <div class="intro-body">
                 <p class="lede">
                     I'm a Master's student in Space Sciences and Technologies at the University of Bremen.
                     I work on the electronics that let a satellite sense and report back: sensor nodes,
                     power distribution, embedded firmware and RF link analysis.
                 </p>
+
+                <dl class="glance">
+                    <div><dt>Studying</dt><dd>MSc Space Sciences and Technologies, University of Bremen, until Sep 2027</dd></div>
+                    <div><dt>Recent</dt><dd>Project intern at ISRO's Physical Research Laboratory, 2025</dd></div>
+                    <div><dt>Published</dt><dd>GINOTECH 2025, an IEEE conference</dd></div>
+                    <div><dt>Languages</dt><dd>English C1, German A2</dd></div>
+                </dl>
+
                 <p class="seeking">
-                    I'm looking for a working-student position, internship or Master's thesis in satellite
-                    avionics, payload electronics or space communications, and a full-time role from autumn 2027.
+                    <span class="seeking-dot" aria-hidden="true"></span>
+                    Looking for a working-student role, internship or Master's thesis in Bremen or remote,
+                    and a full-time role from autumn 2027.
                 </p>
 
                 <ul class="actions">
                     <li><a class="button" href="mailto:dhruvrajvansia1805@gmail.com?subject=Hello%20Dhruvrajsinh">Email me</a></li>
-                    <li><a href="https://drive.google.com/file/d/1xiaDCIqPQ3-6p67Y7pTAmMgNpGPoid_y/view?usp=drive_link" target="_blank" rel="noopener noreferrer">CV (PDF)</a></li>
+                    <li><a class="button button-quiet" href="https://drive.google.com/file/d/1xiaDCIqPQ3-6p67Y7pTAmMgNpGPoid_y/view?usp=drive_link" target="_blank" rel="noopener noreferrer">CV (PDF)</a></li>
                     <li><a href="https://www.linkedin.com/in/dhruvrajsinh-vansia1805/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
                     <li><a href="https://github.com/dvvansia" target="_blank" rel="noopener noreferrer">GitHub</a></li>
                 </ul>
             </div>
 
-            <figure class="track-figure">
-                <div class="track-plot">
-                    <svg id="track" viewBox="-14 10 380 168" role="img" aria-labelledby="track-caption">
-                        <rect class="plot-bg" x="0" y="15" width="360" height="150"/>
-                        <image href="./assets/img/land.svg" x="0" y="0" width="360" height="180" class="land" clip-path="url(#plot-clip)"/>
-                        <defs><clipPath id="plot-clip"><rect x="0" y="15" width="360" height="150"/></clipPath></defs>
-                        <g id="graticule" class="graticule"></g>
-                        <g clip-path="url(#plot-clip)">
-                            <g id="track-past" class="track-past"></g>
-                            <g id="track-next" class="track-next"></g>
-                            <circle class="bremen" cx="188.8" cy="36.92" r="2.1"/>
-                            <circle id="sat" class="sat" r="2.4" cx="-10" cy="-10"/>
-                        </g>
-                        <text class="bremen-label" x="192" y="34.5">Bremen</text>
-                    </svg>
+            <figure class="track-figure panel">
+                <div class="figure-head">
+                    <h2 class="figure-title">Where a CubeSat would be right now</h2>
+                    <p class="figure-note">550 km sun-synchronous orbit, computed live</p>
                 </div>
+                <svg id="track" viewBox="-14 10 380 168" role="img" aria-labelledby="track-caption">
+                    <defs><clipPath id="plot-clip"><rect x="0" y="15" width="360" height="150"/></clipPath></defs>
+                    <rect class="plot-bg" x="0" y="15" width="360" height="150"/>
+                    <image href="./assets/img/land.svg" x="0" y="0" width="360" height="180" clip-path="url(#plot-clip)"/>
+                    <g id="graticule" class="graticule"></g>
+                    <g clip-path="url(#plot-clip)">
+                        <g id="track-past" class="track-past"></g>
+                        <g id="track-next" class="track-next"></g>
+                        <circle class="bremen" cx="188.8" cy="36.92" r="2.3"/>
+                        <circle id="sat" class="sat" r="2.8" cx="-10" cy="-10"/>
+                    </g>
+                    <text class="bremen-label" x="192.5" y="34.5">Bremen</text>
+                </svg>
                 <figcaption id="track-caption">
-                    <span class="caption-text">
-                        Ground track of a 550 km sun-synchronous orbit, the kind most Earth-observation
-                        CubeSats fly, propagated live in your browser with a simple circular-orbit model.
-                        The solid line is the next orbit.
-                    </span>
-                    <span class="readout" aria-live="off">
-                        <span>Directly below the satellite now: <b id="subpoint">calculating</b></span>
-                        <span>Next pass within 2,000 km of Bremen: <b id="next-pass">calculating</b></span>
-                    </span>
+                    <dl class="readout">
+                        <div><dt>Below the satellite</dt><dd id="subpoint">calculating</dd></div>
+                        <div><dt>Next pass near Bremen</dt><dd id="next-pass">calculating</dd></div>
+                        <div><dt>Orbit period</dt><dd>95.6 min</dd></div>
+                    </dl>
+                    <p class="figure-legend">
+                        <span class="key key-next"></span>next orbit
+                        <span class="key key-past"></span>last orbit
+                        <span class="key key-bremen"></span>Bremen.
+                        Two-body model with J2 precession, propagated in your browser.
+                    </p>
                 </figcaption>
             </figure>
         </section>
 
-        <!-- Work -->
+        <!-- Projects -->
         <section class="section wrap" id="work" aria-labelledby="work-title">
-            <h2 id="work-title">Selected work</h2>
+            <div class="section-head">
+                <h2 id="work-title">Projects</h2>
+                <p>Spacecraft electronics first. Each project says plainly how far it has got.</p>
+            </div>
 
-            <div class="section-body">
-                <article class="project">
-                    <h3>Wireless sensor node for space applications</h3>
-                    <p class="project-meta">ISRO Physical Research Laboratory, Ahmedabad, 2025. Built during my internship.</p>
-                    <p>
-                        An ATmega128 board that reads four environmental sensors, applies calibration and sends the
-                        data over a Zigbee radio link. I also wrote the Python ground-station program that plots the
-                        incoming telemetry in real time.
-                    </p>
-                    <dl class="facts">
-                        <div><dt>Sensors</dt><dd>TSL2561 light, BMP280 pressure, AHT20 humidity, RTD temperature</dd></div>
-                        <div><dt>Interfaces</dt><dd>I²C and ADC inputs, UART to the Zigbee module</dd></div>
-                        <div><dt>Ground side</dt><dd>Python GUI for live display and logging</dd></div>
-                    </dl>
-                    <a class="repo" href="https://github.com/dvvansia/prl-wsn-project" target="_blank" rel="noopener noreferrer">Repository on GitHub</a>
+            <div class="project-grid">
+
+                <!-- PRL: the lead project, full width -->
+                <article class="project panel project-lead">
+                    <div class="project-text">
+                        <p class="status status-built">Built during internship</p>
+                        <h3>Wireless sensor node for space applications</h3>
+                        <p class="project-meta">ISRO Physical Research Laboratory, Ahmedabad, Jan to Apr 2025</p>
+                        <p>
+                            An ATmega128 board that reads four environmental sensors, applies calibration and sends
+                            the data over a Zigbee radio link. I also wrote the Python ground-station program that
+                            plots the incoming telemetry in real time.
+                        </p>
+                        <dl class="facts">
+                            <div><dt>Sensors</dt><dd>TSL2561 light, BMP280 pressure, AHT20 humidity, RTD temperature</dd></div>
+                            <div><dt>Interfaces</dt><dd>I²C and ADC in, UART to the radio</dd></div>
+                            <div><dt>Ground side</dt><dd>Python GUI for live display and logging</dd></div>
+                        </dl>
+                        <a class="repo" href="https://github.com/dvvansia/prl-wsn-project" target="_blank" rel="noopener noreferrer">Repository on GitHub</a>
+                    </div>
+
+                    <svg class="diagram" viewBox="0 0 380 232" role="img" aria-label="Block diagram: four sensors feed an ATmega128 over I2C and ADC; it sends data by UART to a Zigbee radio, which links wirelessly to a Python ground-station GUI.">
+                        <defs>
+                            <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="arrowhead"/></marker>
+                        </defs>
+                        <g class="block"><rect x="2" y="8" width="88" height="30"/><text x="46" y="27">TSL2561</text></g>
+                        <g class="block"><rect x="2" y="48" width="88" height="30"/><text x="46" y="67">BMP280</text></g>
+                        <g class="block"><rect x="2" y="88" width="88" height="30"/><text x="46" y="107">AHT20</text></g>
+                        <g class="block"><rect x="2" y="150" width="88" height="30"/><text x="46" y="169">RTD</text></g>
+
+                        <path class="wire" d="M90 23H110M90 63H110M90 103H110M110 23V103"/>
+                        <path class="wire" d="M110 80H138" marker-end="url(#arrow)"/>
+                        <text class="wire-label" x="114" y="74">I²C</text>
+                        <path class="wire" d="M90 165H124V120H138" marker-end="url(#arrow)"/>
+                        <text class="wire-label" x="98" y="158">ADC</text>
+
+                        <g class="block block-key"><rect x="140" y="56" width="96" height="76"/><text x="188" y="90">ATmega128</text><text class="sub" x="188" y="106">calibration</text></g>
+
+                        <path class="wire" d="M236 94H266" marker-end="url(#arrow)"/>
+                        <text class="wire-label" x="239" y="88">UART</text>
+
+                        <g class="block"><rect x="268" y="74" width="104" height="40"/><text x="320" y="98">Zigbee radio</text></g>
+                        <path class="wire wire-radio" d="M320 114V166" marker-end="url(#arrow)"/>
+                        <text class="wire-label" x="326" y="144">wireless</text>
+                        <g class="block"><rect x="254" y="168" width="118" height="46"/><text x="313" y="188">Python GUI</text><text class="sub" x="313" y="203">live plots, logging</text></g>
+                    </svg>
                 </article>
 
-                <article class="project">
-                    <h3>CubeSat on-board computer power distribution unit</h3>
-                    <p class="project-meta">Personal project. Design stage: schematic in progress, not yet built.</p>
+                <!-- PDU -->
+                <article class="project panel">
+                    <p class="status status-design">Design stage, not yet built</p>
+                    <h3>CubeSat power distribution unit</h3>
+                    <p class="project-meta">Personal project for a CubeSat on-board computer</p>
+
+                    <svg class="diagram" viewBox="0 0 380 216" role="img" aria-label="Block diagram: the battery bus passes through protection to four regulated rails; INA199 current sensors on each rail and the battery voltage report to on-board computer telemetry.">
+                        <g class="block"><rect x="2" y="84" width="72" height="40"/><text x="38" y="102">Battery</text><text class="sub" x="38" y="116">bus</text></g>
+                        <path class="wire" d="M74 104H96" marker-end="url(#arrow)"/>
+                        <g class="block block-key"><rect x="98" y="66" width="96" height="76"/><text x="146" y="94">Protection</text><text class="sub" x="146" y="110">reverse polarity</text><text class="sub" x="146" y="123">overcurrent, thermal</text></g>
+                        <path class="wire" d="M194 104H208M208 26V182M208 26H222M208 78H222M208 130H222M208 182H222"/>
+                        <g class="block"><rect x="224" y="12" width="64" height="28"/><text x="256" y="30">Rail 1</text></g>
+                        <g class="block"><rect x="224" y="64" width="64" height="28"/><text x="256" y="82">Rail 2</text></g>
+                        <g class="block"><rect x="224" y="116" width="64" height="28"/><text x="256" y="134">Rail 3</text></g>
+                        <g class="block"><rect x="224" y="168" width="64" height="28"/><text x="256" y="186">Rail 4</text></g>
+                        <path class="wire wire-sense" d="M288 26H302M288 78H302M288 130H302M288 182H302M302 26V182M302 104H312" marker-end="url(#arrow)"/>
+                        <g class="block"><rect x="314" y="62" width="64" height="84"/><text x="346" y="96">INA199</text><text class="sub" x="346" y="111">current</text><text class="sub" x="346" y="123">to OBC</text></g>
+                    </svg>
+
                     <p>
-                        A power distribution board for a CubeSat on-board computer. It produces four regulated rails
-                        and reports battery voltage and the current drawn on each rail, so the flight software can
-                        spot a fault and switch a load off.
+                        Four regulated rails with protection, plus current monitoring on every rail and the battery
+                        voltage, so flight software can spot a fault and switch a load off.
                     </p>
                     <dl class="facts">
-                        <div><dt>Outputs</dt><dd>Four regulated rails with current monitoring (INA199)</dd></div>
-                        <div><dt>Protection</dt><dd>Reverse polarity, overcurrent and thermal</dd></div>
                         <div><dt>Tools</dt><dd>KiCad 9, hierarchical schematic</dd></div>
                     </dl>
                     <a class="repo" href="https://github.com/dvvansia/CubeSat_OBC_Power_Distribution" target="_blank" rel="noopener noreferrer">Design files on GitHub</a>
                 </article>
 
-                <article class="project">
+                <!-- Sensor node -->
+                <article class="project panel">
+                    <p class="status status-design">Schematic complete, not yet built</p>
                     <h3>Satellite sensor node</h3>
-                    <p class="project-meta">Personal project. Schematic complete, not yet built.</p>
+                    <p class="project-meta">Personal project, designed for bench testing</p>
+
+                    <svg class="diagram" viewBox="0 0 380 216" role="img" aria-label="Block diagram: a 3.3 V regulator powers an ATmega328P and an XBee radio; a BMP280 connects over I2C and an LM35 over ADC; eleven test points expose the rails and buses.">
+                        <g class="block"><rect x="2" y="8" width="112" height="32"/><text x="58" y="28">3.3 V regulator</text></g>
+                        <path class="wire wire-power" d="M114 24H186V66M186 24H322V86"/>
+                        <g class="block"><rect x="2" y="78" width="88" height="30"/><text x="46" y="97">BMP280</text></g>
+                        <g class="block"><rect x="2" y="128" width="88" height="30"/><text x="46" y="147">LM35</text></g>
+                        <path class="wire" d="M90 93H134" marker-end="url(#arrow)"/>
+                        <text class="wire-label" x="98" y="87">I²C</text>
+                        <path class="wire" d="M90 143H112V124H134" marker-end="url(#arrow)"/>
+                        <text class="wire-label" x="94" y="137">ADC</text>
+                        <g class="block block-key"><rect x="136" y="68" width="100" height="72"/><text x="186" y="102">ATmega328P</text><text class="sub" x="186" y="118">acquisition</text></g>
+                        <path class="wire" d="M236 106H270" marker-end="url(#arrow)"/>
+                        <text class="wire-label" x="240" y="100">UART</text>
+                        <g class="block"><rect x="272" y="88" width="100" height="36"/><text x="322" y="110">XBee radio</text></g>
+                        <g class="testpoints">
+                            <circle cx="140" cy="186" r="4"/><circle cx="160" cy="186" r="4"/><circle cx="180" cy="186" r="4"/><circle cx="200" cy="186" r="4"/><circle cx="220" cy="186" r="4"/><circle cx="240" cy="186" r="4"/><circle cx="260" cy="186" r="4"/><circle cx="280" cy="186" r="4"/><circle cx="300" cy="186" r="4"/><circle cx="320" cy="186" r="4"/><circle cx="340" cy="186" r="4"/>
+                        </g>
+                        <text class="wire-label" x="140" y="208">11 test points on rails and buses</text>
+                    </svg>
+
                     <p>
-                        A smaller sensor node designed with testing in mind: a 3.3 V supply, an ATmega328P,
-                        pressure and temperature sensors, an XBee radio and eleven test points so every rail and
-                        bus can be probed on the bench.
+                        A smaller node built around testability: every rail and bus can be probed on the bench.
                     </p>
                     <dl class="facts">
-                        <div><dt>Parts</dt><dd>ATmega328P, BMP280, LM35, XBee</dd></div>
                         <div><dt>Tools</dt><dd>KiCad 9</dd></div>
                     </dl>
                     <a class="repo" href="https://github.com/dvvansia/Satelliet_Sensor_Node" target="_blank" rel="noopener noreferrer">Schematic on GitHub</a>
                 </article>
+            </div>
 
-                <h3 class="subhead">Smaller projects</h3>
+            <div class="panel table-panel">
+                <h3 class="table-title">More projects</h3>
                 <table class="project-table">
                     <thead>
-                        <tr><th scope="col">Project</th><th scope="col">What it does</th><th scope="col">Status</th></tr>
+                        <tr><th scope="col">Project</th><th scope="col">What it does</th><th scope="col">Tools</th><th scope="col">Status</th></tr>
                     </thead>
                     <tbody>
                         <tr>
                             <td><a href="https://github.com/dvvansia/RF_Link_Budget_Calculator" target="_blank" rel="noopener noreferrer">RF link budget calculator</a></td>
-                            <td>MATLAB tool that works out path loss, received power, Eb/N0, bit error rate and link margin for a satellite downlink.</td>
+                            <td>Works out path loss, received power, Eb/N0, bit error rate and link margin for a satellite downlink.</td>
+                            <td>MATLAB</td>
                             <td>Working tool</td>
                         </tr>
                         <tr>
                             <td><a href="https://github.com/dvvansia/buck_convertor_LTSpice" target="_blank" rel="noopener noreferrer">12 V to 3.3 V buck converter</a></td>
-                            <td>Converter for a 500 mA load. Efficiency, ripple and load-step response checked in LTspice; 93% efficient in simulation.</td>
+                            <td>Converter for a 500 mA load; efficiency, ripple and load steps checked. 93% efficient in simulation.</td>
+                            <td>LTspice</td>
                             <td>Simulation</td>
                         </tr>
                         <tr>
                             <td><a href="https://github.com/dvvansia/adc_sensor_interface_proteus" target="_blank" rel="noopener noreferrer">ADC telemetry interface</a></td>
                             <td>ATmega328P reads two analog sensors and sends formatted telemetry frames over UART.</td>
+                            <td>C++, Proteus</td>
                             <td>Simulation</td>
                         </tr>
                         <tr>
                             <td><a href="https://github.com/dvvansia/nbc-bearings-project" target="_blank" rel="noopener noreferrer">Bearing defect detection</a></td>
-                            <td>CNN and YOLOv8 model that finds surface defects on bearings for automated inspection. Built in 15 days at National Engineering Industries and published at GINOTECH 2025 (IEEE).</td>
+                            <td>Finds surface defects on bearings for automated inspection. Built in 15 days at National Engineering Industries; published at GINOTECH 2025 (IEEE).</td>
+                            <td>Python, CNN, YOLOv8, OpenCV</td>
                             <td>Internship project, published</td>
                         </tr>
                         <tr>
                             <td><a href="https://github.com/dvvansia/Pothole-Detection-usinh-YOLO" target="_blank" rel="noopener noreferrer">Pothole detection</a></td>
-                            <td>YOLOv4 object detector trained to find potholes in road images.</td>
+                            <td>Object detector trained to find potholes in road images.</td>
+                            <td>YOLOv4, Darknet</td>
                             <td>Student project</td>
                         </tr>
                     </tbody>
@@ -202,128 +290,93 @@
             </div>
         </section>
 
-        <!-- Experience -->
-        <section class="section wrap" id="experience" aria-labelledby="experience-title">
-            <h2 id="experience-title">Experience</h2>
-
-            <div class="section-body">
+        <!-- Experience and education side by side -->
+        <section class="section wrap two-up" id="experience" aria-label="Experience and education">
+            <div class="panel">
+                <h2>Experience</h2>
                 <ol class="timeline">
                     <li>
                         <p class="when">Jan to Apr 2025</p>
-                        <div>
-                            <h3>Project intern, Physical Research Laboratory (ISRO)</h3>
-                            <p class="where">Ahmedabad, India</p>
-                            <p>
-                                Designed and programmed the wireless environmental sensor node described above:
-                                sensor integration over I²C and ADC, calibration, Zigbee telemetry and a Python
-                                ground-station GUI.
-                            </p>
-                        </div>
+                        <h3>Project intern</h3>
+                        <p class="where">Physical Research Laboratory (ISRO), Ahmedabad</p>
+                        <p>Designed and programmed the wireless sensor node above: sensor integration over I²C and ADC, calibration, Zigbee telemetry and the Python ground-station GUI.</p>
                     </li>
                     <li>
                         <p class="when">Jul to Aug 2024</p>
-                        <div>
-                            <h3>Machine learning intern, National Engineering Industries</h3>
-                            <p class="where">Vadodara, India</p>
-                            <p>
-                                Built a bearing defect detection system with CNNs, OpenCV and YOLOv8 in 15 days for
-                                automated quality control. The work became a paper at GINOTECH 2025, an IEEE conference.
-                            </p>
-                        </div>
+                        <h3>Machine learning intern</h3>
+                        <p class="where">National Engineering Industries, Vadodara</p>
+                        <p>Built a bearing defect detection system with CNNs, OpenCV and YOLOv8 in 15 days for automated quality control. Published at GINOTECH 2025 (IEEE).</p>
                     </li>
                     <li>
                         <p class="when">Jul to Aug 2024</p>
-                        <div>
-                            <h3>Artificial intelligence intern, IBM</h3>
-                            <p class="where">Remote</p>
-                            <p>
-                                Built Vahninetra, a workplace safety classifier in Python. Compared random forest,
-                                KNN and SVM models for predicting safety alarms from operational data.
-                            </p>
-                        </div>
+                        <h3>Artificial intelligence intern</h3>
+                        <p class="where">IBM, remote</p>
+                        <p>Built Vahninetra, a workplace safety classifier in Python, comparing random forest, KNN and SVM models for predicting safety alarms.</p>
                     </li>
                 </ol>
             </div>
-        </section>
 
-        <!-- Education -->
-        <section class="section wrap" id="education" aria-labelledby="education-title">
-            <h2 id="education-title">Education</h2>
-
-            <div class="section-body">
+            <div class="panel" id="education">
+                <h2>Education</h2>
                 <ol class="timeline">
                     <li>
                         <p class="when">Oct 2025 to Sep 2027</p>
-                        <div>
-                            <h3>MSc Space Sciences and Technologies</h3>
-                            <p class="where">University of Bremen, specialising in sensing, processing and communication</p>
-                            <p>
-                                Courses include communication technologies for space, atmospheric physics and
-                                spectroscopy, control theory, digital image processing, science and exploration
-                                missions, and Space Lab.
-                            </p>
-                        </div>
+                        <h3>MSc Space Sciences and Technologies</h3>
+                        <p class="where">University of Bremen, sensing, processing and communication track</p>
+                        <p>Communication technologies for space, atmospheric physics and spectroscopy, control theory, digital image processing, science and exploration missions, Space Lab.</p>
                     </li>
                     <li>
                         <p class="when">Sep 2021 to May 2025</p>
-                        <div>
-                            <h3>BE Instrumentation and Control Engineering, minor in Robotics</h3>
-                            <p class="where">L.D. College of Engineering, Ahmedabad. CGPA 8.61 out of 10</p>
-                            <p>
-                                Embedded systems, circuit design, signal processing, control systems, PLC and SCADA,
-                                industrial automation.
-                            </p>
-                        </div>
+                        <h3>BE Instrumentation and Control Engineering</h3>
+                        <p class="where">L.D. College of Engineering, Ahmedabad, minor in Robotics, CGPA 8.61 / 10</p>
+                        <p>Embedded systems, circuit design, signal processing, control systems, PLC and SCADA, industrial automation.</p>
                     </li>
                 </ol>
             </div>
         </section>
 
-        <!-- Skills -->
-        <section class="section wrap" id="skills" aria-labelledby="skills-title">
-            <h2 id="skills-title">Skills</h2>
-
-            <div class="section-body">
+        <!-- Skills and recognition side by side -->
+        <section class="section wrap two-up two-up-wide" id="skills" aria-label="Skills and recognition">
+            <div class="panel">
+                <h2>Skills</h2>
                 <dl class="skills">
                     <div><dt>Embedded</dt><dd>ATmega128 and ATmega328P, Arduino, C and C++, Atmel Studio, I²C, SPI, UART, ADC, Zigbee and XBee</dd></div>
                     <div><dt>Hardware</dt><dd>KiCad 9, LTspice, Proteus 8, DC–DC and linear regulation, current sensing, protection circuits</dd></div>
-                    <div><dt>Space communications</dt><dd>Link budgets, Friis equation, Eb/N0 and link margin, BPSK and QPSK, bit error rate, MATLAB and Simulink</dd></div>
+                    <div><dt>Space comms</dt><dd>Link budgets, Friis equation, Eb/N0 and link margin, BPSK and QPSK, bit error rate, MATLAB, Simulink</dd></div>
                     <div><dt>Sensors</dt><dd>TSL2561, BMP280, AHT20, RTD, LM35, calibration, signal acquisition</dd></div>
                     <div><dt>Software and ML</dt><dd>Python, NumPy, Pandas, scikit-learn, TensorFlow, CNNs, YOLOv8, OpenCV, Git</dd></div>
-                    <div><dt>Languages</dt><dd>English (C1), German (A2, still learning)</dd></div>
                 </dl>
             </div>
-        </section>
 
-        <!-- Recognition -->
-        <section class="section wrap" id="recognition" aria-labelledby="recognition-title">
-            <h2 id="recognition-title">Recognition</h2>
-
-            <div class="section-body">
-                <ul class="plain-list">
-                    <li><b>Paper at GINOTECH 2025</b>, an IEEE conference, on CNN and YOLOv8 bearing defect detection.</li>
-                    <li><b>Best Poster Award at AGAEM24</b>, first place among entries from nine engineering colleges.</li>
-                    <li><b>ISRO START programme</b> in space science and technology, completed with grade A in 2024.</li>
-                    <li><b>President of PRAKALPA</b>, the space and science club at L.D. College of Engineering, 2023 to 2024. Ran eleven technical events, each with more than 150 participants.</li>
+            <div class="panel" id="recognition">
+                <h2>Recognition</h2>
+                <ul class="awards">
+                    <li><b>IEEE conference paper</b><span>GINOTECH 2025, on CNN and YOLOv8 bearing defect detection</span></li>
+                    <li><b>Best Poster Award, AGAEM24</b><span>First place among entries from nine engineering colleges</span></li>
+                    <li><b>ISRO START programme</b><span>Space science and technology training, grade A, 2024</span></li>
+                    <li><b>President, PRAKALPA space and science club</b><span>L.D. College of Engineering, 2023 to 2024. Ran eleven technical events of 150+ participants each</span></li>
                 </ul>
             </div>
         </section>
 
         <!-- Contact -->
-        <section class="section wrap contact" id="contact" aria-labelledby="contact-title">
-            <h2 id="contact-title">Contact</h2>
-
-            <div class="section-body">
-                <p>
-                    The quickest way to reach me is email. I'm based in Bremen and can start a working-student
-                    role or internship alongside my studies.
-                </p>
-                <p class="email"><a href="mailto:dhruvrajvansia1805@gmail.com?subject=Hello%20Dhruvrajsinh">dhruvrajvansia1805@gmail.com</a></p>
-                <ul class="actions">
-                    <li><a href="https://drive.google.com/file/d/1xiaDCIqPQ3-6p67Y7pTAmMgNpGPoid_y/view?usp=drive_link" target="_blank" rel="noopener noreferrer">CV (PDF)</a></li>
-                    <li><a href="https://www.linkedin.com/in/dhruvrajsinh-vansia1805/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-                    <li><a href="https://github.com/dvvansia" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                </ul>
+        <section class="wrap contact-wrap" id="contact" aria-labelledby="contact-title">
+            <div class="contact">
+                <div>
+                    <h2 id="contact-title">Get in touch</h2>
+                    <p>
+                        Email is the quickest way to reach me. I'm in Bremen and can start a working-student role
+                        or internship alongside my studies.
+                    </p>
+                </div>
+                <div>
+                    <a class="email" href="mailto:dhruvrajvansia1805@gmail.com?subject=Hello%20Dhruvrajsinh">dhruvrajvansia1805@gmail.com</a>
+                    <ul class="actions">
+                        <li><a href="https://drive.google.com/file/d/1xiaDCIqPQ3-6p67Y7pTAmMgNpGPoid_y/view?usp=drive_link" target="_blank" rel="noopener noreferrer">CV (PDF)</a></li>
+                        <li><a href="https://www.linkedin.com/in/dhruvrajsinh-vansia1805/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                        <li><a href="https://github.com/dvvansia" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                    </ul>
+                </div>
             </div>
         </section>
     </main>

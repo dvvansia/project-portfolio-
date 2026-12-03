@@ -57,7 +57,8 @@ Repository:
 
 ## Site design
 
-- Light, print-like layout set in one typeface (Archivo), with its width axis used for the name and headings
+- Light layout set in one typeface (Archivo); related content grouped in white panels
+- Each main project has its own block diagram of how the hardware fits together
 - The opening figure is a live ground track of a 550 km sun-synchronous orbit, computed in the browser
   (two-body motion with J2 nodal precession), showing the current sub-satellite point and the next pass near Bremen
 - Coastlines from [Natural Earth](https://www.naturalearthdata.com/) (public domain)

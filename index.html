@@ -6,7 +6,7 @@
 
     <title>Dhruvrajsinh Vansia, space systems and embedded electronics</title>
 
-    <meta name="description" content="Dhruvrajsinh Vansia is an MSc Space Sciences and Technologies student at the University of Bremen working on satellite sensor electronics, power distribution, embedded firmware and RF link analysis.">
+    <meta name="description" content="Dhruvrajsinh Vansia is an MSc Space Sciences and Technologies student at the University of Bremen designing CubeSat electronics: an STM32 on-board computer, power distribution, sensor boards and LoRa telemetry, plus RF link analysis.">
     <meta name="author" content="Dhruvrajsinh Vansia">
     <meta name="robots" content="index, follow">
     <meta name="theme-color" content="#f3f5f6">
@@ -15,8 +15,13 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://dvvansia.github.io/project-portfolio-/">
     <meta property="og:title" content="Dhruvrajsinh Vansia, space systems and embedded electronics">
-    <meta property="og:description" content="MSc Space Sciences and Technologies student in Bremen. Sensor electronics, power distribution, embedded firmware and RF link analysis for spacecraft.">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:description" content="MSc Space Sciences and Technologies student in Bremen. CubeSat on-board computer, power, sensor and LoRa telemetry boards in KiCad, plus embedded firmware and RF link analysis.">
+    <meta property="og:image" content="https://dvvansia.github.io/project-portfolio-/assets/img/social-preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Dhruvrajsinh Vansia, space systems and embedded electronics, beside a 3D render of his CubeSat on-board computer board.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://dvvansia.github.io/project-portfolio-/assets/img/social-preview.jpg">
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23172131'/><path d='M3 16c4-9 9-9 13 0s9 9 13 0' fill='none' stroke='%23e0a24a' stroke-width='2.4' stroke-linecap='round'/></svg>">
 
@@ -70,13 +75,15 @@
 
                 <p class="lede">
                     I'm a Master's student in Space Sciences and Technologies at the University of Bremen.
-                    I work on the electronics that let a satellite sense and report back: sensor nodes,
-                    power distribution, embedded firmware and RF link analysis.
+                    I design the electronics that let a small satellite power itself, sense and report back.
+                    My latest work is a linked set of CubeSat boards: a power distribution unit, an STM32
+                    on-board computer, two sensor boards and a LoRa telemetry board.
                 </p>
 
                 <dl class="glance">
                     <div><dt>Studying</dt><dd>MSc Space Sciences and Technologies, University of Bremen, until Sep 2027</dd></div>
-                    <div><dt>Recent</dt><dd>Project intern at ISRO's Physical Research Laboratory, 2025</dd></div>
+                    <div><dt>Recent</dt><dd>Seven-project CubeSat avionics set in KiCad 9 and LTspice, 2026</dd></div>
+                    <div><dt>Internship</dt><dd>Project intern at ISRO's Physical Research Laboratory, 2025</dd></div>
                     <div><dt>Published</dt><dd>GINOTECH 2025, an IEEE conference</dd></div>
                     <div><dt>Languages</dt><dd>English C1, German A2</dd></div>
                 </dl>
@@ -136,9 +143,235 @@
                 <p>Spacecraft electronics first. Each project says plainly how far it has got.</p>
             </div>
 
+            <svg class="svg-defs diagram" width="0" height="0" aria-hidden="true" focusable="false">
+                <defs>
+                    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="arrowhead"/></marker>
+                </defs>
+            </svg>
+
+            <!-- The CubeSat series: how the boards connect -->
+            <figure class="panel series-panel">
+                <div class="figure-head">
+                    <h3 class="figure-title">A CubeSat avionics set, one board at a time</h3>
+                    <p class="figure-note">Seven linked projects, 2026. Numbers match the repositories.</p>
+                </div>
+                <svg class="diagram series-diagram" viewBox="0 0 760 236" role="img" aria-label="System diagram: solar array and battery feed the 03 power distribution unit, which was modelled first in the 02 LTspice simulation. It supplies 5 V to the 06 on-board computer. The on-board computer talks to the 04 magnetometer board over I2C, to the 05 multi-sensor board over I2C and SPI, and to the 07 LoRa telemetry board over UART, which transmits at 868 MHz. The 01 buck converter study is a candidate replacement for the linear regulators.">
+                    <g class="block block-ghost"><rect x="6" y="12" width="132" height="44"/><text x="72" y="31"><tspan class="num">01</tspan> Buck converter</text><text class="sub" x="72" y="46">LTspice, future regulator</text></g>
+                    <g class="block block-ghost"><rect x="160" y="12" width="132" height="44"/><text x="226" y="31"><tspan class="num">02</tspan> PDU model</text><text class="sub" x="226" y="46">LTspice simulation</text></g>
+                    <path class="wire wire-dashed" d="M72 56V86H160"/>
+                    <path class="wire wire-dashed" d="M226 56V82" marker-end="url(#arrow)"/>
+
+                    <g class="block"><rect x="6" y="112" width="104" height="48"/><text x="58" y="132">Solar array</text><text class="sub" x="58" y="147">2S Li-ion battery</text></g>
+                    <path class="wire" d="M110 136H158" marker-end="url(#arrow)"/>
+
+                    <g class="block"><rect x="160" y="84" width="132" height="104"/><text x="226" y="122"><tspan class="num">03</tspan> Power</text><text x="226" y="138">distribution</text><text class="sub" x="226" y="156">KiCad schematic</text></g>
+                    <path class="wire wire-power" d="M292 136H340" marker-end="url(#arrow)"/>
+                    <text class="wire-label" x="302" y="129">5 V</text>
+
+                    <g class="block block-key"><rect x="342" y="74" width="150" height="124"/><text x="417" y="118"><tspan class="num">06</tspan> On-board</text><text x="417" y="134">computer</text><text class="sub" x="417" y="152">STM32L476</text><text class="sub" x="417" y="166">4-layer PCB</text></g>
+
+                    <path class="wire" d="M492 100H520V34H580" marker-end="url(#arrow)"/>
+                    <text class="wire-label" x="530" y="27">I²C</text>
+                    <path class="wire" d="M492 136H580" marker-end="url(#arrow)"/>
+                    <text class="wire-label" x="520" y="129">I²C, SPI</text>
+                    <path class="wire" d="M492 172H520V208H580" marker-end="url(#arrow)"/>
+                    <text class="wire-label" x="530" y="201">UART</text>
+
+                    <g class="block"><rect x="582" y="12" width="170" height="44"/><text x="667" y="31"><tspan class="num">04</tspan> Magnetometer</text><text class="sub" x="667" y="46">MMC5983MA</text></g>
+                    <g class="block"><rect x="582" y="114" width="170" height="44"/><text x="667" y="133"><tspan class="num">05</tspan> Multi-sensor</text><text class="sub" x="667" y="148">BME280, BMI088, TMP117</text></g>
+                    <g class="block"><rect x="582" y="186" width="170" height="44"/><text x="667" y="205"><tspan class="num">07</tspan> LoRa telemetry</text><text class="sub" x="667" y="220">868 MHz to the ground</text></g>
+                </svg>
+                <ol class="series-list">
+                    <li><b>01</b> Buck converter, LTspice study of a future regulator</li>
+                    <li><b>02</b> Power distribution model in LTspice</li>
+                    <li><b>03</b> Power distribution unit: solar and battery in, 5 V and 3.3 V out</li>
+                    <li><b>06</b> On-board computer, STM32L476, the centre of the set</li>
+                    <li><b>04</b> Magnetometer board, on the computer's I²C bus</li>
+                    <li><b>05</b> Multi-sensor board, on I²C and SPI</li>
+                    <li><b>07</b> LoRa telemetry board, on UART, 868 MHz to the ground</li>
+                </ol>
+                <figcaption class="figure-legend">
+                    <span class="key key-solid"></span><span class="key-label">signal</span>
+                    <span class="key key-power"></span><span class="key-label">power</span>
+                    <span class="key key-dashed"></span><span class="key-label">study that fed the design.</span>
+                    All seven are designs and simulations; none has been built yet.
+                </figcaption>
+            </figure>
+
             <div class="project-grid">
 
-                <!-- PRL: the lead project, full width -->
+                <!-- OBC: the lead project -->
+                <article class="project panel project-lead">
+                    <div class="project-text">
+                        <p class="status status-design">PCB routed, not yet built</p>
+                        <h3>CubeSat on-board computer</h3>
+                        <p class="project-meta">Project 06, personal project, KiCad 9 and STM32CubeIDE</p>
+                        <p>
+                            A 4-layer on-board computer for a small Earth-observation CubeSat, built around an
+                            STM32L476. It keeps state in F-RAM and telemetry on a microSD card, keeps time with a
+                            backed-up real-time clock, and talks to the rest of the satellite over CAN, I²C, SPI,
+                            UART and USB.
+                        </p>
+                        <dl class="facts">
+                            <div><dt>Board</dt><dd>90 × 96 mm, 4 layers, 139 parts, solid ground and 3.3 V planes</dd></div>
+                            <div><dt>Checks</dt><dd>ERC and DRC clean; 340 pin-to-net checks against the pin allocation table</dd></div>
+                            <div><dt>Firmware</dt><dd>Bare-metal C on the ST HAL; builds with no warnings, not yet run on a board</dd></div>
+                        </dl>
+                        <a class="repo" href="https://github.com/dvvansia/CubeSat-OBC-Data-Handling-Board-KiCad" target="_blank" rel="noopener noreferrer">Design files on GitHub</a>
+                    </div>
+
+                    <figure class="render">
+                        <img src="./assets/img/obc-board-render.jpg" width="1200" height="788" loading="lazy" alt="3D render of the on-board computer PCB: an STM32 microcontroller in the centre, a USB-C port, a microSD socket, a supercapacitor and header rows along the edges.">
+                        <figcaption>KiCad 3D render of the routed board</figcaption>
+                    </figure>
+                </article>
+
+                <!-- LoRa -->
+                <article class="project panel project-lead project-lead-flip">
+                    <figure class="render render-square">
+                        <img src="./assets/img/lora-board-render.jpg" width="900" height="900" loading="lazy" alt="Top view render of the LoRa telemetry PCB, showing the radio module outline at the top edge, input protection on the left, mode jumpers and the 2×10 header to the on-board computer at the bottom.">
+                        <figcaption>KiCad render, top side</figcaption>
+                    </figure>
+
+                    <div class="project-text">
+                        <p class="status status-design">PCB routed, not built or RF tested</p>
+                        <h3>LoRa telemetry board</h3>
+                        <p class="project-meta">Project 07, plugs onto the on-board computer's expansion header</p>
+                        <p>
+                            Carries an EBYTE E220 LoRa module at 868 MHz and links it to the on-board computer over
+                            UART. The radio settings are chosen to stay inside the EU short-range-device rules:
+                            13 dBm output, at most 25 mW ERP, and a 1 % duty-cycle limit for the flight software.
+                        </p>
+                        <dl class="facts">
+                            <div><dt>Board</dt><dd>2 layers, same outline and mounting holes as the on-board computer</dd></div>
+                            <div><dt>Protection</dt><dd>PTC fuse, TVS diode, reverse-blocking P-MOSFET</dd></div>
+                            <div><dt>Checks</dt><dd>ERC and DRC clean; 108 pins checked against the module manual and the OBC netlist</dd></div>
+                        </dl>
+                        <a class="repo" href="https://github.com/dvvansia/CubeSat-LoRa-Telemetry-Interface-Board-KiCad" target="_blank" rel="noopener noreferrer">Design files on GitHub</a>
+                    </div>
+                </article>
+
+                <!-- PDU, KiCad -->
+                <article class="project panel">
+                    <p class="status status-design">Schematic complete, no PCB yet</p>
+                    <h3>Power distribution unit</h3>
+                    <p class="project-meta">Project 03, KiCad 9 hierarchical schematic</p>
+
+                    <svg class="diagram" viewBox="0 0 380 152" role="img" aria-label="Block diagram: solar panel and 2S battery combine through a diode-OR into a protection stage with fuse, TVS and reverse-polarity P-MOSFET, then a 5 V LDO feeds the payload and a 3.3 V LDO feeds the on-board computer and sensors.">
+                        <g class="block"><rect x="2" y="20" width="76" height="32"/><text x="40" y="40">Solar</text></g>
+                        <g class="block"><rect x="2" y="96" width="76" height="32"/><text x="40" y="116">Battery 2S</text></g>
+                        <path class="wire" d="M78 36H92V112H78M92 74H104" marker-end="url(#arrow)"/>
+                        <text class="wire-label" x="20" y="78">diode-OR</text>
+                        <g class="block block-key"><rect x="106" y="38" width="96" height="72"/><text x="154" y="62">Protection</text><text class="sub" x="154" y="78">fuse, TVS</text><text class="sub" x="154" y="91">reverse P-FET</text></g>
+                        <path class="wire" d="M202 74H214M214 36V112M214 36H226M214 112H226"/>
+                        <g class="block"><rect x="228" y="16" width="70" height="40"/><text x="263" y="34">5 V LDO</text><text class="sub" x="263" y="48">LM2937</text></g>
+                        <g class="block"><rect x="228" y="92" width="70" height="40"/><text x="263" y="110">3.3 V LDO</text><text class="sub" x="263" y="124">LM1117</text></g>
+                        <path class="wire wire-power" d="M298 36H310M298 112H310"/>
+                        <g class="block"><rect x="312" y="16" width="66" height="40"/><text x="345" y="40">Payload</text></g>
+                        <g class="block"><rect x="312" y="92" width="66" height="40"/><text x="345" y="110">OBC</text><text class="sub" x="345" y="124">sensors</text></g>
+                    </svg>
+
+                    <p>
+                        Takes power from a solar panel and a 2S Li-ion battery, protects the input and makes the
+                        5 V and 3.3 V rails the other boards in the set run from.
+                    </p>
+                    <dl class="facts">
+                        <div><dt>Checks</dt><dd>ERC 0 errors, 0 warnings; footprints assigned for all 44 parts</dd></div>
+                    </dl>
+                    <a class="repo" href="https://github.com/dvvansia/CubeSat-PDU-KiCad" target="_blank" rel="noopener noreferrer">Schematic on GitHub</a>
+                </article>
+
+                <!-- PDU, LTspice -->
+                <article class="project panel">
+                    <p class="status status-design">Simulation</p>
+                    <h3>Power distribution, simulated</h3>
+                    <p class="project-meta">Project 02, LTspice model of the same idea</p>
+
+                    <svg class="diagram" viewBox="0 0 380 152" role="img" aria-label="Block diagram: solar and battery feed an unregulated bus; channel 1 is switched and limited to 1.1 A into a 5 V LDO for the camera; channel 2 is always on and limited to 0.53 A into a 3.3 V LDO for the on-board computer.">
+                        <g class="block"><rect x="2" y="20" width="64" height="32"/><text x="34" y="40">Solar</text></g>
+                        <g class="block"><rect x="2" y="96" width="64" height="32"/><text x="34" y="116">Battery</text></g>
+                        <path class="wire" d="M66 36H78V112H66M78 74H90" marker-end="url(#arrow)"/>
+                        <g class="block"><rect x="92" y="50" width="62" height="48"/><text x="123" y="70">Bus</text><text class="sub" x="123" y="85">6.9–8.4 V</text></g>
+                        <path class="wire" d="M154 74H164M164 36V112M164 36H176M164 112H176"/>
+                        <g class="block block-key"><rect x="178" y="16" width="84" height="40"/><text x="220" y="34">Limit 1.1 A</text><text class="sub" x="220" y="48">switched</text></g>
+                        <g class="block block-key"><rect x="178" y="92" width="84" height="40"/><text x="220" y="110">Limit 0.53 A</text><text class="sub" x="220" y="124">always on</text></g>
+                        <path class="wire wire-power" d="M262 36H274M262 112H274"/>
+                        <g class="block"><rect x="276" y="16" width="102" height="40"/><text x="327" y="34">5 V camera</text><text class="sub" x="327" y="48">LDO, 0.40 A</text></g>
+                        <g class="block"><rect x="276" y="92" width="102" height="40"/><text x="327" y="110">3.3 V OBC</text><text class="sub" x="327" y="124">LDO, 0.15 A</text></g>
+                    </svg>
+
+                    <p>
+                        Five analyses of a solar-and-battery power system: operating point, a mission-sequence
+                        transient with an eclipse and a short circuit, load and battery sweeps.
+                    </p>
+                    <dl class="facts">
+                        <div><dt>Result</dt><dd>With the payload shorted, its current is held near 1.1 A and the 3.3 V computer rail does not move</dd></div>
+                    </dl>
+                    <a class="repo" href="https://github.com/dvvansia/CubeSat-PDU-LTspice" target="_blank" rel="noopener noreferrer">Simulation on GitHub</a>
+                </article>
+
+                <!-- Magnetometer -->
+                <article class="project panel">
+                    <p class="status status-design">Schematic complete, no PCB yet</p>
+                    <h3>Magnetometer board</h3>
+                    <p class="project-meta">Project 04, attitude sensing, KiCad 9</p>
+
+                    <svg class="diagram" viewBox="0 0 380 132" role="img" aria-label="Block diagram: the on-board computer connects through a 6-pin JST GH cable and an ESD protection array to the MMC5983MA magnetometer over I2C with an interrupt line; a 3.3 V input with reverse-polarity protection powers the sensor.">
+                        <g class="block"><rect x="2" y="70" width="96" height="44"/><text x="50" y="89">OBC link</text><text class="sub" x="50" y="104">JST GH 6-pin</text></g>
+                        <path class="wire" d="M98 92H122" marker-end="url(#arrow)"/>
+                        <g class="block"><rect x="124" y="70" width="78" height="44"/><text x="163" y="89">ESD</text><text class="sub" x="163" y="104">TPD3E001</text></g>
+                        <path class="wire" d="M202 92H230" marker-end="url(#arrow)"/>
+                        <text class="wire-label" x="98" y="63">I²C + data ready</text>
+                        <g class="block"><rect x="232" y="8" width="146" height="34"/><text x="305" y="29">3.3 V, reverse-protected</text></g>
+                        <path class="wire wire-power" d="M305 42V64" marker-end="url(#arrow)"/>
+                        <g class="block block-key"><rect x="232" y="66" width="146" height="52"/><text x="305" y="88">MMC5983MA</text><text class="sub" x="305" y="104">±8 G, 18-bit, 3 axes</text></g>
+                    </svg>
+
+                    <p>
+                        A small board that measures the Earth's magnetic field for attitude determination. I drew
+                        the sensor's symbol and footprint myself from the manufacturer's land pattern.
+                    </p>
+                    <dl class="facts">
+                        <div><dt>Checks</dt><dd>ERC 0 errors, 0 warnings; every symbol pin matched to a footprint pad</dd></div>
+                    </dl>
+                    <a class="repo" href="https://github.com/dvvansia/CubeSat-Magnetometer-Interface-KiCad" target="_blank" rel="noopener noreferrer">Schematic on GitHub</a>
+                </article>
+
+                <!-- Multi-sensor -->
+                <article class="project panel">
+                    <p class="status status-design">Schematic complete, no PCB yet</p>
+                    <h3>Environmental and inertial sensor board</h3>
+                    <p class="project-meta">Project 05, KiCad 9</p>
+
+                    <svg class="diagram" viewBox="0 0 380 164" role="img" aria-label="Block diagram: a 15-pin JST GH link to the on-board computer carries an I2C bus to a BME280 at address 0x76 and a TMP117 at 0x48, and an SPI bus to a BMI088 inertial sensor with separate chip selects.">
+                        <g class="block"><rect x="2" y="56" width="96" height="52"/><text x="50" y="78">OBC link</text><text class="sub" x="50" y="93">JST GH 15-pin</text></g>
+                        <path class="wire" d="M98 70H122"/>
+                        <path class="wire" d="M122 82V26H160" marker-end="url(#arrow)"/>
+                        <path class="wire" d="M122 82H160" marker-end="url(#arrow)"/>
+                        <text class="wire-label" x="128" y="20">I²C</text>
+                        <path class="wire" d="M98 96H112V138H160" marker-end="url(#arrow)"/>
+                        <text class="wire-label" x="128" y="132">SPI</text>
+                        <g class="block"><rect x="162" y="6" width="216" height="40"/><text x="270" y="24">BME280</text><text class="sub" x="270" y="38">pressure, humidity, temperature</text></g>
+                        <g class="block"><rect x="162" y="62" width="216" height="40"/><text x="270" y="80">TMP117</text><text class="sub" x="270" y="94">±0.1 °C temperature, alert line</text></g>
+                        <g class="block block-key"><rect x="162" y="118" width="216" height="40"/><text x="270" y="136">BMI088</text><text class="sub" x="270" y="150">6-axis IMU</text></g>
+                    </svg>
+
+                    <p>
+                        Three sensors on one 3.3 V board: air pressure and humidity, precise temperature, and
+                        acceleration and rotation for attitude control.
+                    </p>
+                    <dl class="facts">
+                        <div><dt>Checks</dt><dd>ERC 0 errors, 1 documented warning</dd></div>
+                    </dl>
+                    <a class="repo" href="https://github.com/dvvansia/CubeSat-Multi-Sensor-Board-KiCad" target="_blank" rel="noopener noreferrer">Schematic on GitHub</a>
+                </article>
+            </div>
+
+            <h3 class="subsection-title">Internship and earlier projects</h3>
+
+            <div class="project-grid">
+
+                <!-- PRL -->
                 <article class="project panel project-lead">
                     <div class="project-text">
                         <p class="status status-built">Built during internship</p>
@@ -158,9 +391,6 @@
                     </div>
 
                     <svg class="diagram" viewBox="0 0 380 232" role="img" aria-label="Block diagram: four sensors feed an ATmega128 over I2C and ADC; it sends data by UART to a Zigbee radio, which links wirelessly to a Python ground-station GUI.">
-                        <defs>
-                            <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="arrowhead"/></marker>
-                        </defs>
                         <g class="block"><rect x="2" y="8" width="88" height="30"/><text x="46" y="27">TSL2561</text></g>
                         <g class="block"><rect x="2" y="48" width="88" height="30"/><text x="46" y="67">BMP280</text></g>
                         <g class="block"><rect x="2" y="88" width="88" height="30"/><text x="46" y="107">AHT20</text></g>
@@ -184,41 +414,8 @@
                     </svg>
                 </article>
 
-                <!-- PDU -->
-                <article class="project panel">
-                    <p class="status status-design">Design stage, not yet built</p>
-                    <h3>CubeSat power distribution unit</h3>
-                    <p class="project-meta">Personal project for a CubeSat on-board computer</p>
-
-                    <svg class="diagram" viewBox="0 0 380 216" role="img" aria-label="Block diagram: the battery bus passes through protection to four regulated rails; INA199 current sensors on each rail and the battery voltage report to on-board computer telemetry.">
-                        <g class="block"><rect x="2" y="84" width="72" height="40"/><text x="38" y="102">Battery</text><text class="sub" x="38" y="116">bus</text></g>
-                        <path class="wire" d="M74 104H96" marker-end="url(#arrow)"/>
-                        <g class="block block-key"><rect x="98" y="66" width="96" height="76"/><text x="146" y="94">Protection</text><text class="sub" x="146" y="110">reverse polarity</text><text class="sub" x="146" y="123">overcurrent, thermal</text></g>
-                        <path class="wire" d="M194 104H208M208 26V182M208 26H222M208 78H222M208 130H222M208 182H222"/>
-                        <g class="block"><rect x="224" y="12" width="64" height="28"/><text x="256" y="30">Rail 1</text></g>
-                        <g class="block"><rect x="224" y="64" width="64" height="28"/><text x="256" y="82">Rail 2</text></g>
-                        <g class="block"><rect x="224" y="116" width="64" height="28"/><text x="256" y="134">Rail 3</text></g>
-                        <g class="block"><rect x="224" y="168" width="64" height="28"/><text x="256" y="186">Rail 4</text></g>
-                        <path class="wire wire-sense" d="M288 26H302M288 78H302M288 130H302M288 182H302M302 26V182M302 104H312" marker-end="url(#arrow)"/>
-                        <g class="block"><rect x="314" y="62" width="64" height="84"/><text x="346" y="96">INA199</text><text class="sub" x="346" y="111">current</text><text class="sub" x="346" y="123">to OBC</text></g>
-                    </svg>
-
-                    <p>
-                        Four regulated rails with protection, plus current monitoring on every rail and the battery
-                        voltage, so flight software can spot a fault and switch a load off.
-                    </p>
-                    <dl class="facts">
-                        <div><dt>Tools</dt><dd>KiCad 9, hierarchical schematic</dd></div>
-                    </dl>
-                    <a class="repo" href="https://github.com/dvvansia/CubeSat_OBC_Power_Distribution" target="_blank" rel="noopener noreferrer">Design files on GitHub</a>
-                </article>
-
                 <!-- Sensor node -->
-                <article class="project panel">
-                    <p class="status status-design">Schematic complete, not yet built</p>
-                    <h3>Satellite sensor node</h3>
-                    <p class="project-meta">Personal project, designed for bench testing</p>
-
+                <article class="project panel project-lead project-lead-flip">
                     <svg class="diagram" viewBox="0 0 380 216" role="img" aria-label="Block diagram: a 3.3 V regulator powers an ATmega328P and an XBee radio; a BMP280 connects over I2C and an LM35 over ADC; eleven test points expose the rails and buses.">
                         <g class="block"><rect x="2" y="8" width="112" height="32"/><text x="58" y="28">3.3 V regulator</text></g>
                         <path class="wire wire-power" d="M114 24H186V66M186 24H322V86"/>
@@ -238,13 +435,18 @@
                         <text class="wire-label" x="140" y="208">11 test points on rails and buses</text>
                     </svg>
 
-                    <p>
-                        A smaller node built around testability: every rail and bus can be probed on the bench.
-                    </p>
-                    <dl class="facts">
-                        <div><dt>Tools</dt><dd>KiCad 9</dd></div>
-                    </dl>
-                    <a class="repo" href="https://github.com/dvvansia/Satelliet_Sensor_Node" target="_blank" rel="noopener noreferrer">Schematic on GitHub</a>
+                    <div class="project-text">
+                        <p class="status status-design">Schematic complete, not yet built</p>
+                        <h3>Satellite sensor node</h3>
+                        <p class="project-meta">Personal project, designed for bench testing</p>
+                        <p>
+                            A smaller node built around testability: every rail and bus can be probed on the bench.
+                        </p>
+                        <dl class="facts">
+                            <div><dt>Tools</dt><dd>KiCad 9</dd></div>
+                        </dl>
+                        <a class="repo" href="https://github.com/dvvansia/Satelliet_Sensor_Node" target="_blank" rel="noopener noreferrer">Schematic on GitHub</a>
+                    </div>
                 </article>
             </div>
 
@@ -256,19 +458,19 @@
                     </thead>
                     <tbody>
                         <tr>
+                            <td><a href="https://github.com/dvvansia/Buck-Converter-LTspice" target="_blank" rel="noopener noreferrer">12 V to 3.3 V buck converter</a></td>
+                            <td>Project 01 of the CubeSat set. Open-loop power stage for a 500 mA load, sized by hand and checked in simulation: 92% efficient, continuous conduction, about 7 mV ripple.</td>
+                            <td>LTspice, Python</td>
+                            <td>Simulation</td>
+                        </tr>
+                        <tr>
                             <td><a href="https://github.com/dvvansia/RF_Link_Budget_Calculator" target="_blank" rel="noopener noreferrer">RF link budget calculator</a></td>
                             <td>Works out path loss, received power, Eb/N0, bit error rate and link margin for a satellite downlink.</td>
                             <td>MATLAB</td>
                             <td>Working tool</td>
                         </tr>
                         <tr>
-                            <td><a href="https://github.com/dvvansia/buck_convertor_LTSpice" target="_blank" rel="noopener noreferrer">12 V to 3.3 V buck converter</a></td>
-                            <td>Converter for a 500 mA load; efficiency, ripple and load steps checked. 93% efficient in simulation.</td>
-                            <td>LTspice</td>
-                            <td>Simulation</td>
-                        </tr>
-                        <tr>
-                            <td><a href="https://github.com/dvvansia/adc_sensor_interface_proteus" target="_blank" rel="noopener noreferrer">ADC telemetry interface</a></td>
+                            <td><a href="https://github.com/dvvansia/ADC_Sensor_Interface_Proteus" target="_blank" rel="noopener noreferrer">ADC telemetry interface</a></td>
                             <td>ATmega328P reads two analog sensors and sends formatted telemetry frames over UART.</td>
                             <td>C++, Proteus</td>
                             <td>Simulation</td>
@@ -278,12 +480,6 @@
                             <td>Finds surface defects on bearings for automated inspection. Built in 15 days at National Engineering Industries; published at GINOTECH 2025 (IEEE).</td>
                             <td>Python, CNN, YOLOv8, OpenCV</td>
                             <td>Internship project, published</td>
-                        </tr>
-                        <tr>
-                            <td><a href="https://github.com/dvvansia/Pothole-Detection-usinh-YOLO" target="_blank" rel="noopener noreferrer">Pothole detection</a></td>
-                            <td>Object detector trained to find potholes in road images.</td>
-                            <td>YOLOv4, Darknet</td>
-                            <td>Student project</td>
                         </tr>
                     </tbody>
                 </table>
@@ -340,10 +536,10 @@
             <div class="panel">
                 <h2>Skills</h2>
                 <dl class="skills">
-                    <div><dt>Embedded</dt><dd>ATmega128 and ATmega328P, Arduino, C and C++, Atmel Studio, I²C, SPI, UART, ADC, Zigbee and XBee</dd></div>
-                    <div><dt>Hardware</dt><dd>KiCad 9, LTspice, Proteus 8, DC–DC and linear regulation, current sensing, protection circuits</dd></div>
-                    <div><dt>Space comms</dt><dd>Link budgets, Friis equation, Eb/N0 and link margin, BPSK and QPSK, bit error rate, MATLAB, Simulink</dd></div>
-                    <div><dt>Sensors</dt><dd>TSL2561, BMP280, AHT20, RTD, LM35, calibration, signal acquisition</dd></div>
+                    <div><dt>Embedded</dt><dd>STM32L476 with STM32CubeIDE and the HAL, ATmega128 and ATmega328P, Arduino, C and C++, Atmel Studio, I²C, SPI, UART, CAN, USB, ADC, Zigbee and XBee</dd></div>
+                    <div><dt>Hardware</dt><dd>KiCad 9 hierarchical schematics, 2- and 4-layer PCB layout, ERC and DRC, Freerouting, kicad-cli scripting in Python, custom symbols and footprints, LTspice transient and sweep analysis, Proteus 8, DC–DC and linear regulation, current limiting, protection circuits</dd></div>
+                    <div><dt>Space comms</dt><dd>Link budgets, Friis equation, Eb/N0 and link margin, BPSK and QPSK, bit error rate, LoRa at 868 MHz within EU short-range-device limits (ERP, duty cycle), MATLAB, Simulink</dd></div>
+                    <div><dt>Sensors</dt><dd>MMC5983MA magnetometer, BMI088 IMU, BME280, TMP117, TSL2561, BMP280, AHT20, RTD, LM35, calibration, signal acquisition</dd></div>
                     <div><dt>Software and ML</dt><dd>Python, NumPy, Pandas, scikit-learn, TensorFlow, CNNs, YOLOv8, OpenCV, Git</dd></div>
                 </dl>
             </div>

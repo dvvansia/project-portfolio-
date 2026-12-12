@@ -23,42 +23,43 @@ The portfolio presents spacecraft-oriented projects across:
 
 ## Featured projects
 
+### CubeSat avionics set (2026)
+
+Seven linked projects that together make the electronics of a small Earth-observation CubeSat.
+All are designs or simulations; none has been built yet.
+
+| No. | Project | Status |
+|---|---|---|
+| 01 | [12 V to 3.3 V buck converter](https://github.com/dvvansia/Buck-Converter-LTspice) | LTspice simulation |
+| 02 | [Power distribution unit, simulated](https://github.com/dvvansia/CubeSat-PDU-LTspice) | LTspice simulation |
+| 03 | [Power distribution unit](https://github.com/dvvansia/CubeSat-PDU-KiCad) | KiCad schematic, no PCB |
+| 04 | [Magnetometer board](https://github.com/dvvansia/CubeSat-Magnetometer-Interface-KiCad) | KiCad schematic, no PCB |
+| 05 | [Environmental and inertial sensor board](https://github.com/dvvansia/CubeSat-Multi-Sensor-Board-KiCad) | KiCad schematic, no PCB |
+| 06 | [On-board computer (STM32L476)](https://github.com/dvvansia/CubeSat-OBC-Data-Handling-Board-KiCad) | 4-layer PCB routed, firmware builds, not built |
+| 07 | [LoRa telemetry board](https://github.com/dvvansia/CubeSat-LoRa-Telemetry-Interface-Board-KiCad) | 2-layer PCB routed, not built or RF tested |
+
 ### Wireless Sensor Node for Space Applications — ISRO PRL
 
 ATmega128-based multi-sensor node (TSL2561, BMP280, AHT20, RTD) with calibration, Zigbee telemetry and a Python ground-station GUI, developed during a project internship at ISRO's Physical Research Laboratory.
 
-Repository:
-
-[PRL Wireless Sensor Network](https://github.com/dvvansia/prl-wsn-project)
-
-### CubeSat OBC Power Distribution Unit
-
-A design-stage CubeSat-oriented power-distribution system with regulated rails, circuit-protection concepts, current sensing and telemetry interfaces.
-
-Repository:
-
-[CubeSat OBC Power Distribution](https://github.com/dvvansia/CubeSat_OBC_Power_Distribution)
+Repository: [PRL Wireless Sensor Network](https://github.com/dvvansia/prl-wsn-project)
 
 ### Satellite-Oriented Sensor Node
 
 A completed sensor-node schematic integrating environmental sensors, an ATmega328P microcontroller, 3.3 V regulation and an XBee communication interface.
 
-Repository:
-
-[Satellite Sensor Node](https://github.com/dvvansia/Satelliet_Sensor_Node)
+Repository: [Satellite Sensor Node](https://github.com/dvvansia/Satelliet_Sensor_Node)
 
 ## Supporting projects
 
 - [RF Link Budget Calculator](https://github.com/dvvansia/RF_Link_Budget_Calculator)
-- [DC–DC Buck Converter Simulation](https://github.com/dvvansia/buck_convertor_LTSpice)
-- [ADC Sensor Interface Simulation](https://github.com/dvvansia/adc_sensor_interface_proteus)
+- [ADC Sensor Interface Simulation](https://github.com/dvvansia/ADC_Sensor_Interface_Proteus)
 - [Bearing Defect Detection](https://github.com/dvvansia/nbc-bearings-project) — published at GINOTECH 2025 (IEEE)
-- [Pothole Detection with YOLO](https://github.com/dvvansia/Pothole-Detection-usinh-YOLO)
 
 ## Site design
 
 - Light layout set in one typeface (Archivo); related content grouped in white panels
-- Each main project has its own block diagram of how the hardware fits together
+- An overview diagram shows how the CubeSat boards connect; each project has its own block diagram or a KiCad render
 - The opening figure is a live ground track of a 550 km sun-synchronous orbit, computed in the browser
   (two-body motion with J2 nodal precession), showing the current sub-satellite point and the next pass near Bremen
 - Coastlines from [Natural Earth](https://www.naturalearthdata.com/) (public domain)
@@ -85,9 +86,12 @@ Simulation and design-stage work is not represented as fabricated, environmental
 project-portfolio-/
 ├── index.html          # page content
 ├── README.md
+├── LICENSE
 └── assets/
     ├── css/style.css   # layout and type
     ├── js/main.js      # orbit propagation for the ground-track figure
-    ├── img/land.svg    # coastline outline for the map
-    └── docs/
-        └── Dhruvrajsinh_Vansia_CV.pdf
+    └── img/
+        ├── land.svg               # coastline outline for the map
+        ├── obc-board-render.jpg   # KiCad renders of the OBC and LoRa boards
+        ├── lora-board-render.jpg
+        └── social-preview.jpg     # image shown when the link is shared

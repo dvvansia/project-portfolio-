@@ -25,7 +25,7 @@ The portfolio presents spacecraft-oriented projects across:
 
 ### CubeSat avionics set (2026)
 
-Seven linked projects that together make the electronics of a small Earth-observation CubeSat.
+Nine linked projects that together make the electronics of a small Earth-observation CubeSat.
 All are designs or simulations; none has been built yet.
 
 | No. | Project | Status |
@@ -37,6 +37,8 @@ All are designs or simulations; none has been built yet.
 | 05 | [Environmental and inertial sensor board](https://github.com/dvvansia/CubeSat-Multi-Sensor-Board-KiCad) | KiCad schematic, no PCB |
 | 06 | [On-board computer (STM32L476)](https://github.com/dvvansia/CubeSat-OBC-Data-Handling-Board-KiCad) | 4-layer PCB routed, firmware builds, not built |
 | 07 | [LoRa telemetry board](https://github.com/dvvansia/CubeSat-LoRa-Telemetry-Interface-Board-KiCad) | 2-layer PCB routed, not built or RF tested |
+| 08 | [Battery undervoltage cut-off](https://github.com/dvvansia/Battery-Undervoltage-Protection-LTspice) | LTspice simulation |
+| 09 | [System integration](https://github.com/dvvansia/CubeSat-System-Integration-KiCad) | Interconnect schematic and cut-off carrier PCB, not built |
 
 ### Wireless Sensor Node for Space Applications — ISRO PRL
 

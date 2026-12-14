@@ -82,7 +82,7 @@
 
                 <dl class="glance">
                     <div><dt>Studying</dt><dd>MSc Space Sciences and Technologies, University of Bremen, until Sep 2027</dd></div>
-                    <div><dt>Recent</dt><dd>Seven-project CubeSat avionics set in KiCad 9 and LTspice, 2026</dd></div>
+                    <div><dt>Recent</dt><dd>Nine-project CubeSat avionics set in KiCad 9 and LTspice, 2026</dd></div>
                     <div><dt>Internship</dt><dd>Project intern at ISRO's Physical Research Laboratory, 2025</dd></div>
                     <div><dt>Published</dt><dd>GINOTECH 2025, an IEEE conference</dd></div>
                     <div><dt>Languages</dt><dd>English C1, German A2</dd></div>
@@ -153,9 +153,9 @@
             <figure class="panel series-panel">
                 <div class="figure-head">
                     <h3 class="figure-title">A CubeSat avionics set, one board at a time</h3>
-                    <p class="figure-note">Seven linked projects, 2026. Numbers match the repositories.</p>
+                    <p class="figure-note">Nine linked projects, 2026. Numbers match the repositories; Project 09 joins the boards into one system.</p>
                 </div>
-                <svg class="diagram series-diagram" viewBox="0 0 760 236" role="img" aria-label="System diagram: solar array and battery feed the 03 power distribution unit, which was modelled first in the 02 LTspice simulation. It supplies 5 V to the 06 on-board computer. The on-board computer talks to the 04 magnetometer board over I2C, to the 05 multi-sensor board over I2C and SPI, and to the 07 LoRa telemetry board over UART, which transmits at 868 MHz. The 01 buck converter study is a candidate replacement for the linear regulators.">
+                <svg class="diagram series-diagram" viewBox="0 0 760 236" role="img" aria-label="System diagram: solar array and battery feed the 03 power distribution unit, which was modelled first in the 02 LTspice simulation. It supplies 5 V to the 06 on-board computer. The on-board computer talks to the 04 magnetometer board over I2C, to the 05 multi-sensor board over I2C and SPI, and to the 07 LoRa telemetry board over UART, which transmits at 868 MHz. The 01 buck converter study is a candidate replacement for the linear regulators. The 08 undervoltage cut-off sits between the battery and the power distribution unit, and Project 09 integrates all boards into one system.">
                     <g class="block block-ghost"><rect x="6" y="12" width="132" height="44"/><text x="72" y="31"><tspan class="num">01</tspan> Buck converter</text><text class="sub" x="72" y="46">LTspice, future regulator</text></g>
                     <g class="block block-ghost"><rect x="160" y="12" width="132" height="44"/><text x="226" y="31"><tspan class="num">02</tspan> PDU model</text><text class="sub" x="226" y="46">LTspice simulation</text></g>
                     <path class="wire wire-dashed" d="M72 56V86H160"/>
@@ -163,6 +163,8 @@
 
                     <g class="block"><rect x="6" y="112" width="104" height="48"/><text x="58" y="132">Solar array</text><text class="sub" x="58" y="147">2S Li-ion battery</text></g>
                     <path class="wire" d="M110 136H158" marker-end="url(#arrow)"/>
+                    <path class="wire wire-dashed" d="M124 182V140"/>
+                    <g class="block block-ghost"><rect x="6" y="184" width="150" height="44"/><text x="81" y="203"><tspan class="num">08</tspan> Undervoltage cut-off</text><text class="sub" x="81" y="218">between battery and PDU</text></g>
 
                     <g class="block"><rect x="160" y="84" width="132" height="104"/><text x="226" y="122"><tspan class="num">03</tspan> Power</text><text x="226" y="138">distribution</text><text class="sub" x="226" y="156">KiCad schematic</text></g>
                     <path class="wire wire-power" d="M292 136H340" marker-end="url(#arrow)"/>
@@ -189,12 +191,14 @@
                     <li><b>04</b> Magnetometer board, on the computer's I²C bus</li>
                     <li><b>05</b> Multi-sensor board, on I²C and SPI</li>
                     <li><b>07</b> LoRa telemetry board, on UART, 868 MHz to the ground</li>
+                    <li><b>08</b> Battery undervoltage cut-off, LTspice, between the battery and the power unit</li>
+                    <li><b>09</b> System integration: harness, interface control document and the cut-off on its own PCB</li>
                 </ol>
                 <figcaption class="figure-legend">
                     <span class="key key-solid"></span><span class="key-label">signal</span>
                     <span class="key key-power"></span><span class="key-label">power</span>
                     <span class="key key-dashed"></span><span class="key-label">study that fed the design.</span>
-                    All seven are designs and simulations; none has been built yet.
+                    All nine are designs and simulations; none has been built yet.
                 </figcaption>
             </figure>
 
@@ -249,6 +253,32 @@
                         </dl>
                         <a class="repo" href="https://github.com/dvvansia/CubeSat-LoRa-Telemetry-Interface-Board-KiCad" target="_blank" rel="noopener noreferrer">Design files on GitHub</a>
                     </div>
+                </article>
+
+                <!-- System integration -->
+                <article class="project panel project-lead">
+                    <div class="project-text">
+                        <p class="status status-design">Schematic and PCB designed, not built</p>
+                        <h3>CubeSat system integration</h3>
+                        <p class="project-meta">Project 09, joins Projects 02 to 08 into one system, KiCad 9 and LTspice</p>
+                        <p>
+                            Connects the power unit, on-board computer, sensor boards and LoRa radio into one
+                            CubeSat. A script reads every board's netlist and checks each cable link pin by pin.
+                            The undervoltage cut-off from Project 08 was redesigned as a stage between the battery
+                            and the power unit, then laid out on its own small carrier PCB.
+                        </p>
+                        <dl class="facts">
+                            <div><dt>System</dt><dd>6-sheet interconnect schematic, 8 cables and 51 pin rows, power budget: 5 V rail at 54 %, battery 0.73 W typical</dd></div>
+                            <div><dt>Cut-off</dt><dd>Off at 5.99 V, on at 6.55 V in simulation (±4 % worst case); reverse-pack protection added after simulation showed a 9.3 A spike</dd></div>
+                            <div><dt>Checks</dt><dd>ERC 0 errors, 0 warnings; carrier PCB 50 × 40 mm, DRC clean</dd></div>
+                        </dl>
+                        <a class="repo" href="https://github.com/dvvansia/CubeSat-System-Integration-KiCad" target="_blank" rel="noopener noreferrer">Design files on GitHub</a>
+                    </div>
+
+                    <figure class="render">
+                        <img src="./assets/img/uvlo-carrier-render.jpg" width="1200" height="896" loading="lazy" alt="3D render of the undervoltage cut-off carrier PCB: battery connector on the left, the LTC1440 comparator and two P-MOSFETs in the middle, an output connector and arm jumper on the right, and labelled test points along the bottom edge.">
+                        <figcaption>KiCad 3D render of the cut-off carrier board</figcaption>
+                    </figure>
                 </article>
 
                 <!-- PDU, KiCad -->
@@ -445,7 +475,7 @@
                         <dl class="facts">
                             <div><dt>Tools</dt><dd>KiCad 9</dd></div>
                         </dl>
-                        <a class="repo" href="https://github.com/dvvansia/Satelliet_Sensor_Node" target="_blank" rel="noopener noreferrer">Schematic on GitHub</a>
+                        <a class="repo" href="https://github.com/dvvansia/Satellite_Sensor_Node" target="_blank" rel="noopener noreferrer">Schematic on GitHub</a>
                     </div>
                 </article>
             </div>
@@ -460,6 +490,12 @@
                         <tr>
                             <td><a href="https://github.com/dvvansia/Buck-Converter-LTspice" target="_blank" rel="noopener noreferrer">12 V to 3.3 V buck converter</a></td>
                             <td>Project 01 of the CubeSat set. Open-loop power stage for a 500 mA load, sized by hand and checked in simulation: 92% efficient, continuous conduction, about 7 mV ripple.</td>
+                            <td>LTspice, Python</td>
+                            <td>Simulation</td>
+                        </tr>
+                        <tr>
+                            <td><a href="https://github.com/dvvansia/Battery-Undervoltage-Protection-LTspice" target="_blank" rel="noopener noreferrer">Battery undervoltage cut-off</a></td>
+                            <td>Project 08 of the CubeSat set. Disconnects the load from a 2S Li-ion pack at 6.0 V and reconnects at 6.5 V, using an LTC1440 comparator with hysteresis and a high-side P-MOSFET. Simulated thresholds within 5 mV of the hand calculation, no chatter.</td>
                             <td>LTspice, Python</td>
                             <td>Simulation</td>
                         </tr>

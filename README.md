@@ -40,6 +40,15 @@ All are designs or simulations; none has been built yet.
 | 08 | [Battery undervoltage cut-off](https://github.com/dvvansia/Battery-Undervoltage-Protection-LTspice) | LTspice simulation |
 | 09 | [System integration](https://github.com/dvvansia/CubeSat-System-Integration-KiCad) | Interconnect schematic and cut-off carrier PCB, not built |
 
+### Satellite power and attitude control hardware (2026)
+
+Engineering prototypes for a 28 V satellite bus. Designed and simulated, with 4-layer PCBs routed; not built or bench-tested.
+
+| No. | Project | Status |
+|---|---|---|
+| 12 | [28 V / 2 A latching current limiter](https://github.com/dvvansia/Latching-Current-Limiter-28V-KiCad) | 4-layer PCB routed, not bench-validated |
+| 13 | [Reaction wheel motor drive](https://github.com/dvvansia/Reaction-Wheel-Motor-Drive-KiCad) | 4-layer PCB routed, not bench-validated |
+
 ### Wireless Sensor Node for Space Applications — ISRO PRL
 
 ATmega128-based multi-sensor node (TSL2561, BMP280, AHT20, RTD) with calibration, Zigbee telemetry and a Python ground-station GUI, developed during a project internship at ISRO's Physical Research Laboratory.

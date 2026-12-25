@@ -397,6 +397,63 @@
                 </article>
             </div>
 
+            <h3 class="subsection-title">Satellite power and attitude control hardware</h3>
+
+            <div class="project-grid">
+
+                <!-- Latching current limiter -->
+                <article class="project panel project-lead">
+                    <div class="project-text">
+                        <p class="status status-design">PCB routed, not built or bench-tested</p>
+                        <h3>28 V latching current limiter</h3>
+                        <p class="project-meta">Project 12, LTspice and KiCad 9, requirements from ECSS-E-ST-20-20C class 2</p>
+                        <p>
+                            A solid-state switch for a satellite's 28 V power bus. In a fault it holds the current at
+                            2.47 A, then disconnects the load after 15.6 ms and stays off until it is commanded on
+                            again. A second, independent switch with its own sensing, timer and latch disconnects the
+                            load if the first one fails.
+                        </p>
+                        <dl class="facts">
+                            <div><dt>Board</dt><dd>130 × 84 mm, 4 layers, 2 oz outer copper</dd></div>
+                            <div><dt>Simulation</dt><dd>Start-up, hard short, undervoltage, loop stability, ringing, injected part failures</dd></div>
+                            <div><dt>Checks</dt><dd>ERC and DRC 0 errors, 0 warnings; results simulated or calculated only</dd></div>
+                        </dl>
+                        <a class="repo" href="https://github.com/dvvansia/Latching-Current-Limiter-28V-KiCad" target="_blank" rel="noopener noreferrer">Design files on GitHub</a>
+                    </div>
+
+                    <figure class="render">
+                        <img src="./assets/img/lcl-board-top.jpg" width="1200" height="775" loading="lazy" alt="KiCad render of the latching current limiter PCB from above: 28 V bus input terminal on the left, sense resistors and the two P-MOSFET switches along the bottom, control circuitry in the upper half and the load output terminal on the right.">
+                        <figcaption>KiCad render, top side, rev 1.4</figcaption>
+                    </figure>
+                </article>
+
+                <!-- Reaction wheel drive -->
+                <article class="project panel project-lead project-lead-flip">
+                    <figure class="render">
+                        <img src="./assets/img/reaction-wheel-board-top.jpg" width="1200" height="800" loading="lazy" alt="KiCad render of the reaction wheel drive PCB from above: 28 V input and brake resistor terminals at the top left, bulk capacitors in the middle, three MOSFET half-bridges and the motor terminal on the right, and the microcontroller with encoder, Hall, SWD and RS-422 connectors along the bottom.">
+                        <figcaption>KiCad render, top side, rev 1.3</figcaption>
+                    </figure>
+
+                    <div class="project-text">
+                        <p class="status status-design">PCB routed, not built or bench-tested</p>
+                        <h3>Reaction wheel motor drive</h3>
+                        <p class="project-meta">Project 13, LTspice, KiCad 9 and C</p>
+                        <p>
+                            A three-phase brushless motor drive for a 50 Nms, 6000 rpm reaction wheel on a 28 V
+                            satellite bus. It controls torque in both directions and burns braking energy in a dump
+                            resistor, so none goes back onto the bus. A separate circuit shuts the bridge off if that
+                            brake path fails.
+                        </p>
+                        <dl class="facts">
+                            <div><dt>Simulation</dt><dd>0.198 Nm for a 0.2 Nm command at 6000 rpm; DC link stays at or below 46.1 V with the brake switch failed open</dd></div>
+                            <div><dt>Board</dt><dd>156 × 104 mm, 4 layers, brake monitor firmware written</dd></div>
+                            <div><dt>Checks</dt><dd>ERC and DRC 0 errors, 0 warnings; results simulated or calculated only</dd></div>
+                        </dl>
+                        <a class="repo" href="https://github.com/dvvansia/Reaction-Wheel-Motor-Drive-KiCad" target="_blank" rel="noopener noreferrer">Design files on GitHub</a>
+                    </div>
+                </article>
+            </div>
+
             <h3 class="subsection-title">Internship and earlier projects</h3>
 
             <div class="project-grid">
